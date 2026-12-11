@@ -1,0 +1,30 @@
+name: My First CI/CD Pipeline
+
+# Kab chalna hai? Jab bhi 'main' branch par code push ho
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    # GitHub ka free Ubuntu Linux server use karein
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: GitHub se aapka code server par download karna
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Server par Node.js install karna
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Step 3: Automated Test chalana (CI)
+      - name: Run Automated Tests
+        run: node test.js
+
+      # Step 4: Agar test pass ho gaya toh Deploy karna (CD Simulation)
+      - name: Deploy to Production
+        run: echo "🚀 Code tested! Deploying app to live server..."
